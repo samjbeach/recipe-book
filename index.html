@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bench recipe book</title>
+<meta name="claude:search" content="A recipe notebook for bread and dough, laid out for a phone. Keep recipes in folders in a side panel, paste them in from Claude or Markdown, scale by loaves or by any ingredient, tap times in the method to start timers, and keep dated notes and a record of every change. White pages, cobalt panel, yellow notes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg hidden aria-hidden="true"><defs>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.9 4 20zM14.500 6l3.500 3.500"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path stroke-width="2.600" d="M12 5.500v.01M12 12v.01M12 18.500v.01"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3.500 18.500v-13h6l2 2.500h9v10.500zM12 11v5M9.500 13.500h5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M10 2.800h4"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 4.500h14v10l-5 5H5zM14 19.500v-5h5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path stroke-width="2.600" d="M5.500 12.500l4.500 4.500 9-10"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="2.600" d="M8.500 6v12M15.500 6v12"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.500l10.500 6.500L8 18.500z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><path d="M8.500 8.500h11v11h-11zM15.500 8.500v-4h-11v11h4"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11l4.500 4.500L16.500 11M4.500 20h15"/></symbol>
+</defs></svg>
+
+<aside id="drawer" aria-label="Recipes"></aside>
+<div id="scrim" data-do="drawer-close"></div>
+
+<div id="page">
+  <header id="bar">
+    <button class="ic" data-do="drawer-open" id="b-menu" aria-label="Open recipe list"><svg><use href="#menu"/></svg></button>
+    <b id="bar-title"></b>
+    <button class="ic" data-do="awake" id="b-awake" aria-pressed="false" aria-label="Keep screen on" hidden><svg><use href="#sun"/></svg></button>
+    <button class="ic" data-do="edit" id="b-edit" aria-label="Edit recipe"><svg><use href="#edit"/></svg></button>
+    <button class="ic" data-do="menu" id="b-more" aria-label="More"><svg><use href="#more"/></svg></button>
+  </header>
+  <main id="reader"></main>
+</div>
+
+<div id="foot">
+  <div id="dock" aria-label="Timers"></div>
+  <nav id="tabs" aria-label="Sections"></nav>
+</div>
+
+<section id="editor" hidden aria-label="Recipe editor"></section>
+<dialog id="sheet"></dialog>
+<div id="snack" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

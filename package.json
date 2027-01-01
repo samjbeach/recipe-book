@@ -1,0 +1,10 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "npx http-server -c-1 .",
+    "stamp": "node tools/stamp.mjs write"
+  },
+  "name": "bench-recipe-book"
+}
